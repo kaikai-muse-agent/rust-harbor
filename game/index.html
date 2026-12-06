@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RUST HARBOR — 雾港修理工</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="scene" width="1280" height="720"></canvas>
+  <div id="hud">
+    <div id="objective"><span id="obj-label">目标</span><span id="obj-text">修好渡口吊桥，让末班渡船赶在雾散前离港。</span></div>
+    <div id="hud-buttons">
+      <button id="btn-map" type="button">🗺 地图</button>
+      <button id="btn-clues" type="button">📌 线索板</button>
+      <button id="btn-hint" type="button">💡 提示</button>
+      <button id="btn-hotspots" type="button">✦ 热点</button>
+      <button id="btn-sound" type="button">🔊 音效</button>
+    </div>
+  </div>
+  <div id="scene-name">修理铺</div>
+  <div id="verbbar">
+    <button class="verb" id="verb-look" type="button" data-verb="look">👁 看</button>
+    <button class="verb active" id="verb-use" type="button" data-verb="use">✋ 用</button>
+    <button class="verb" id="verb-talk" type="button" data-verb="talk">💬 说</button>
+    <span id="selected-item">未选物品 · 点物品栏选中，再点场景使用</span>
+  </div>
+  <div id="inventory"><span id="inv-label">物品栏</span><div id="inv-slots"></div></div>
+  <div id="dlg" class="hidden">
+    <canvas id="portrait" width="120" height="120"></canvas>
+    <div id="dlg-body">
+      <div id="dlg-name"></div>
+      <div id="dlg-line"></div>
+      <div id="dlg-options"></div>
+    </div>
+    <button id="dlg-close" type="button">✕</button>
+  </div>
+  <div id="overlay" class="hidden"><div id="overlay-card"></div></div>
+  <div id="toast"></div>
+  <div id="cursor-tip" class="hidden"></div>
+  <div id="err"></div>
+  <div id="test-result"></div>
+</div>
+<div id="title-screen">
+  <div id="title-card">
+    <h1>RUST HARBOR</h1>
+    <h2>雾港修理工</h2>
+    <p>雾还有三小时就散了。渡口吊桥卡死了，末班渡船困在雾里——<br>你是雾港唯一的修理工阿锈，修好它，或者全港的人都得在雾里过夜。</p>
+    <p class="title-sub">7 场景 · 12 谜题 · 22 物品 · 5 位具名 NPC · 线索板推理 · 动词币 看 / 用 / 说</p>
+    <button id="btn-start" type="button">开始修理 ▶</button>
+    <p class="title-hint">点场景里的东西：先选动词（看 / 用 / 说），再点目标；选中物品后点场景使用；拖物品到另一物品上可以组合。按 H 高亮全部热点。</p>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
