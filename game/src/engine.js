@@ -7,7 +7,7 @@ import { SCENES, sceneById } from './scenes/index.js';
 import { PUZZLES } from './puzzles/index.js';
 import { openDialogue, closeDialogue, askTopicById, dialogueOpen } from './dialogue.js';
 import { nextHint, objectiveText } from './hints.js';
-import { CLUES, LOCK_CODE, clueList } from './clueboard.js';
+import { CLUES, LOCK_CODE, clueList, chainRows } from './clueboard.js';
 import { mapNodes } from './map.js';
 import { draw, hotspotAt, visibleHotspots } from './render.js';
 import { verbLabel, nextVerb } from './feel/cursor.js';
@@ -234,7 +234,8 @@ function openOverlay(kind, data) {
     el('ov-close').addEventListener('click', closeOverlay);
   } else if (kind === 'clues') {
     const clues = clueList(state);
-    card.innerHTML = `<h2>📌 线索板 · CLUE BOARD</h2><p>找到的证据都钉在这里。桥锁密码的三位数字，各在一处：灯塔的光、市场的招牌、锅炉的表盘。</p><div class="clue-grid">${clues.length ? clues.map((c) => `<div class="clue-card"><div class="clue-title">${c.title}</div><div class="clue-text">${c.text}</div></div>`).join('') : '<p>板子上还是空的——先去修好台灯，照亮图纸。</p>'}</div><p>桥锁密码：${state.flags['digit1-known'] ? '4' : '?'} ${state.flags['digit2-known'] ? '7' : '?'} ${state.flags['digit3-known'] ? '2' : '?'}</p><button type="button" id="ov-close">关上线索板</button>`;
+    const rows = chainRows(state);
+    card.innerHTML = `<h2>📌 线索板 · CLUE BOARD</h2><p>找到的证据都钉在这里。桥锁密码的三位数字，各在一处：灯塔的光、市场的招牌、锅炉的表盘。</p><div class="clue-grid">${clues.length ? clues.map((c) => `<div class="clue-card"><div class="clue-title">${c.title}</div><div class="clue-text">${c.text}</div></div>`).join('') : '<p>板子上还是空的——先去修好台灯，照亮图纸。</p>'}</div><h2>十二谜题链 · 已解 ${solvedCount(state)}/12</h2><p>修桥的路全钉在这张表上：每题一行，线索 → 动作 → 回报；解开一行，绿一行。</p><div class="chain-list">${rows.map((r) => `<div class="chain-row${r.solved ? ' done' : ''}"><div class="chain-no">${r.no}</div><div class="chain-body"><div class="chain-title">${r.solved ? '✓' : '○'} ${r.title}</div><div class="chain-flow">${r.clue} → ${r.action} → ${r.payoff}</div></div><div class="chain-state">${r.solved ? '已解' : '待解'}</div></div>`).join('')}</div><p>桥锁密码：${state.flags['digit1-known'] ? '4' : '?'} ${state.flags['digit2-known'] ? '7' : '?'} ${state.flags['digit3-known'] ? '2' : '?'}</p><button type="button" id="ov-close">关上线索板</button>`;
     ov.classList.remove('hidden');
     el('ov-close').addEventListener('click', closeOverlay);
   } else if (kind === 'lockcode') {

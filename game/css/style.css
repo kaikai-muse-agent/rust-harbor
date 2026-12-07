@@ -67,6 +67,13 @@ body { font-family: "PingFang SC", "Microsoft YaHei", sans-serif; color: #f2ead8
 .clue-card { border: 1px solid #7d8aa0; border-radius: 10px; padding: 12px; background: #f2e3b8; color: #2a2113; }
 .clue-card .clue-title { font-weight: bold; font-size: 15px; margin-bottom: 4px; }
 .clue-card .clue-text { font-size: 13px; line-height: 1.6; }
+.chain-list { margin: 12px 0; }
+.chain-row { display: flex; gap: 10px; align-items: flex-start; padding: 8px 10px; border-bottom: 1px dashed #33405a; font-size: 14px; line-height: 1.6; color: #c8d2e2; }
+.chain-row.done { color: #8fd694; }
+.chain-no { font-weight: bold; color: #ffcf6e; white-space: nowrap; }
+.chain-title { font-weight: bold; }
+.chain-flow { font-size: 13px; }
+.chain-state { margin-left: auto; white-space: nowrap; font-size: 13px; }
 .check-list { list-style: none; margin: 8px 0; columns: 2; column-gap: 28px; }
 .check-list li { padding: 5px 0; font-size: 15px; border-bottom: 1px dashed #33405a; }
 .check-list li.done { color: #8fd694; }
