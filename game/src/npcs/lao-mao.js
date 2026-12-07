@@ -50,6 +50,27 @@ export const npc = {
         ],
       },
     ];
+    if (state.solved['p03-gears'] && !state.solved['p04-winch']) {
+      list.push({
+        id: 'after-gears', label: '齿轮装好了，绞盘呢？',
+        lines: [
+          { who: '阿锈', text: '茅伯，齿轮组装进去了，咬合得严丝合缝。' },
+          { who: '老茅', text: '听见了，桥身都轻轻震了一下。你爸当年装齿轮，也是这个动静。' },
+          { who: '阿锈', text: '那绞盘呢？还卡着？' },
+          { who: '老茅', text: '卡着呢。绞盘轴锈死了，机油壶再给它喂一口，摇起来就顺了。' },
+        ],
+      });
+    }
+    if (state.solved['p04-winch'] && !state.solved['p03-gears']) {
+      list.push({
+        id: 'after-winch', label: '绞盘转起来了，齿轮呢？',
+        lines: [
+          { who: '阿锈', text: '茅伯，绞盘转起来了，桥面都落下一截。' },
+          { who: '老茅', text: '转得是不错。可齿轮箱还空着——没齿轮咬合，桥面落下来也收不回去。' },
+          { who: '阿锈', text: '齿轮组我正在拼，一旧一新，马上就好。' },
+        ],
+      });
+    }
     if (state.solved['p03-gears'] && state.solved['p04-winch'] && !state.flags['got-key']) {
       list.push({
         id: 'take-key', label: '（齿轮和绞盘都修好了）拿钥匙',

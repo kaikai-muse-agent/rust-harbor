@@ -52,6 +52,27 @@ export const npc = {
         ],
       },
     ];
+    if (state.solved['p07-trade']) {
+      list.push({
+        id: 'after-trade', label: '上回换的东西好用。',
+        lines: [
+          { who: '阿锈', text: '铜牙，齿轮和灯泡都好用，桥和灯塔有着落了。' },
+          { who: '铜牙', text: '鱼干的成色我认，货的成色你认——这笔买卖，两边都不亏。' },
+          { who: '阿锈', text: '下回我还拿鱼干来换。' },
+          { who: '铜牙', text: '下回涨价。开玩笑的——老主顾，永远一个价。' },
+        ],
+      });
+    }
+    if (state.solved['p10-fogbell']) {
+      list.push({
+        id: 'bell-sold', label: '那枚铜铃挂上码头了。',
+        lines: [
+          { who: '阿锈', text: '铜牙，你卖我的那枚铜铃，挂上码头了，雾里传得老远。' },
+          { who: '铜牙', text: '那铃是我从一艘旧船上拆的，音色正。挂出去，总比躺摊上强。' },
+          { who: '阿锈', text: '小满在船上都听见了，说像有人在雾里敲门。' },
+        ],
+      });
+    }
     return list;
   },
 };

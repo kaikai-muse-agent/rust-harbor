@@ -14,7 +14,7 @@ export const npc = {
     return '阿炭蹲在锅炉边，满脸煤灰：”锅炉凉透了，没火，没汽，船就是一堆铁。”';
   },
   topics(state) {
-    return [
+    const list = [
       {
         id: 'how-to-light', label: '锅炉怎么点？',
         lines: [
@@ -40,5 +40,26 @@ export const npc = {
         ],
       },
     ];
+    if (state.flags['coal-in'] && !state.flags['coal-lit']) {
+      list.push({
+        id: 'coal-ready', label: '煤放进去了，等火柴。',
+        lines: [
+          { who: '阿锈', text: '阿炭，煤放进锅炉了，就等火柴了。' },
+          { who: '阿炭', text: '煤是好煤，干透了。你划火柴的时候手稳一点，别让风给吹了。' },
+          { who: '阿锈', text: '点着了我就拉风箱，火要风才旺，对吧？' },
+        ],
+      });
+    }
+    if (state.solved['p08-boiler']) {
+      list.push({
+        id: 'after-boiler', label: '锅炉烧旺了！',
+        lines: [
+          { who: '阿锈', text: '阿炭，锅炉烧旺了，蒸汽顶得压力表直转！' },
+          { who: '阿炭', text: '听这动静，船有劲了。表盘上的数字你看见了吧？那是你爸记的安全压。' },
+          { who: '阿锈', text: '看见了——桥锁密码的第三位，我记下了。' },
+        ],
+      });
+    }
+    return list;
   },
 };

@@ -1,7 +1,7 @@
 // The engine: verb coin, walk-then-use, inventory drag-and-drop combining,
 // overlays (map / clue board / lock code / ending), staging and self-test.
 // One rule everywhere: click → the hero walks over → the action runs at once.
-import { createState, hasItem, addItem, removeItem, solvePuzzle, addClue, setFlag, solvedCount } from './state.js';
+import { createState, hasItem, addItem, removeItem, solvePuzzle, addClue, setFlag, solvedCount, remembers } from './state.js';
 import { ITEMS, RECIPES, findRecipe, FAIL_LINES } from './items.js';
 import { SCENES, sceneById } from './scenes/index.js';
 import { PUZZLES } from './puzzles/index.js';
@@ -445,12 +445,14 @@ function runAutotest() {
     travel('market');
     askTopicById('tongya', 'trade', api); check(state.solved['p07-trade'], 'p07 trade');
     check(hasItem(state, 'copper-gear') && hasItem(state, 'spare-bulb'), 'trade gives copper-gear+spare-bulb');
+    askTopicById('tongya', 'after-trade', api); check(remembers(state, 'tongya', 'after-trade'), 'tongya remembers the trade');
     testClick('sign', 'use'); check(state.flags['digit2-known'], 'digit2 from sign');
     testClick('matches', 'use'); check(hasItem(state, 'matches'), 'take matches');
     testClick('bell', 'use'); check(hasItem(state, 'copper-bell'), 'take copper-bell');
     check(combineItems('oiled-gear', 'copper-gear'), 'combine gears');
     travel('bridge');
     testClick('gearbox', 'use', 'gear-assembly'); check(state.solved['p03-gears'], 'p03 gears');
+    askTopicById('lao-mao', 'after-gears', api); check(remembers(state, 'lao-mao', 'after-gears'), 'lao-mao remembers gears fixed, winch still stuck');
     testClick('winch', 'use', 'oil-can'); check(state.solved['p04-winch'], 'p04 winch');
     askTopicById('lao-mao', 'take-key', api); check(hasItem(state, 'bridge-key'), 'bridge-key from Lao Mao');
     travel('lighthouse');
@@ -458,22 +460,29 @@ function runAutotest() {
     check(combineItems('lens', 'rag'), 'combine lens+rag');
     testClick('socket', 'use', 'spare-bulb'); check(state.flags['bulb-in'], 'bulb in socket');
     testClick('socket', 'use', 'clean-lens'); check(state.solved['p05-lighthouse-light'], 'p05 lighthouse light');
+    askTopicById('granny-lu', 'after-light', api); check(remembers(state, 'granny-lu', 'after-light'), 'granny-lu remembers light on, beam not aimed');
     testClick('crank', 'use'); check(state.solved['p06-focus'], 'p06 focus');
     check(state.flags['digit1-known'], 'digit1 from beam');
+    askTopicById('granny-lu', 'after-focus', api); check(remembers(state, 'granny-lu', 'after-focus'), 'granny-lu remembers beam on the tower digit');
     travel('boiler');
     testClick('coalpile', 'use'); check(hasItem(state, 'coal'), 'take coal');
     testClick('bellows', 'use'); check(hasItem(state, 'bellows'), 'take bellows');
     testClick('wire', 'use'); check(hasItem(state, 'wire'), 'take wire');
     testClick('boiler', 'use', 'coal'); check(state.flags['coal-in'], 'coal in boiler');
+    askTopicById('atan', 'coal-ready', api); check(remembers(state, 'atan', 'coal-ready'), 'atan remembers coal in, waiting for a match');
     testClick('boiler', 'use', 'matches'); check(state.flags['coal-lit'], 'coal lit');
     testClick('boiler', 'use', 'bellows'); check(state.solved['p08-boiler'], 'p08 boiler');
     check(state.flags['digit3-known'], 'digit3 from gauge');
+    askTopicById('atan', 'after-boiler', api); check(remembers(state, 'atan', 'after-boiler'), 'atan remembers boiler roaring, gauge digit');
     travel('pier');
     check(combineItems('fog-horn', 'wire'), 'combine horn+wire');
     testClick('horn-seat', 'use', 'wired-horn'); check(state.flags['horn-mounted'], 'horn mounted');
     testClick('horn-seat', 'use'); check(state.solved['p09-foghorn'], 'p09 foghorn');
+    askTopicById('xiaoman', 'after-horn', api); check(remembers(state, 'xiaoman', 'after-horn'), 'xiaoman heard the foghorn');
     check(combineItems('rope', 'copper-bell'), 'combine rope+bell');
     testClick('bollard', 'use', 'fog-bell'); check(state.solved['p10-fogbell'], 'p10 fogbell');
+    askTopicById('xiaoman', 'after-bell', api); check(remembers(state, 'xiaoman', 'after-bell'), 'xiaoman heard the fog bell');
+    askTopicById('tongya', 'bell-sold', api); check(remembers(state, 'tongya', 'bell-sold'), 'tongya remembers selling the copper bell');
     travel('bridge');
     openOverlay('lockcode');
     el('code-0').value = '4'; el('code-1').value = '7'; el('code-2').value = '2';

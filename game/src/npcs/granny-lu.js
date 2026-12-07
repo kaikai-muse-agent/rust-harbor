@@ -14,7 +14,7 @@ export const npc = {
     return '芦婆婆裹着披肩站在塔门边：”灯塔灭了三天了，雾里的船都快忘了回家的路。”';
   },
   topics(state) {
-    return [
+    const list = [
       {
         id: 'light', label: '灯塔的灯怎么灭的？',
         lines: [
@@ -44,5 +44,27 @@ export const npc = {
         ],
       },
     ];
+    if (state.solved['p05-lighthouse-light'] && !state.solved['p06-focus']) {
+      list.push({
+        id: 'after-light', label: '灯亮了，光还没聚。',
+        lines: [
+          { who: '阿锈', text: '婆婆，灯塔亮了！整个雾港都亮起来了。' },
+          { who: '芦婆婆', text: '亮是亮了，可光还散着，没聚到桥塔上。' },
+          { who: '阿锈', text: '曲柄在塔边，我摇一摇，光就自己找桥塔了？' },
+          { who: '芦婆婆', text: '对，摇慢点。光认路，你别催它。' },
+        ],
+      });
+    }
+    if (state.solved['p06-focus']) {
+      list.push({
+        id: 'after-focus', label: '桥塔上的数字看见了。',
+        lines: [
+          { who: '阿锈', text: '婆婆，光照到桥塔了，上头刻着个 4！' },
+          { who: '芦婆婆', text: '那是你爸刻的。桥锁密码的第一位，藏了这么多年，终于有人看见了。' },
+          { who: '阿锈', text: '剩下两位我也快了——招牌和表盘，我都记着呢。' },
+        ],
+      });
+    }
+    return list;
   },
 };

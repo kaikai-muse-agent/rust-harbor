@@ -14,7 +14,7 @@ export const npc = {
     return '小满坐在船舷上，晃着腿：”你是来修船的吗？我等这班船等了三天了。”';
   },
   topics(state) {
-    return [
+    const list = [
       {
         id: 'waiting', label: '你在等什么？',
         lines: [
@@ -50,5 +50,26 @@ export const npc = {
         ],
       },
     ];
+    if (state.solved['p09-foghorn']) {
+      list.push({
+        id: 'after-horn', label: '刚才的雾号听见了吗？',
+        lines: [
+          { who: '阿锈', text: '小满，刚才的雾号你听见了吗？' },
+          { who: '小满', text: '听见啦！呜——好大一声，渡船都回了一声长鸣！' },
+          { who: '阿锈', text: '那是我们在喊：雾港的船要回家了。' },
+        ],
+      });
+    }
+    if (state.solved['p10-fogbell']) {
+      list.push({
+        id: 'after-bell', label: '码头的雾铃挂好了。',
+        lines: [
+          { who: '阿锈', text: '小满，码头的雾铃挂好了，你听见了吗？' },
+          { who: '小满', text: '听见啦，叮叮当当的，雾里传得可远了！' },
+          { who: '小满', text: '以后船在雾里迷路，跟着铃声就能找到码头了，对吧？' },
+        ],
+      });
+    }
+    return list;
   },
 };
