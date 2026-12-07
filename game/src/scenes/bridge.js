@@ -9,21 +9,31 @@ export const scene = {
   paint(ctx, S, frame) {
     const P = PALETTES.bridge;
     skyGradient(ctx, P, 720);
-    // river
-    ctx.fillStyle = '#1e2c3a';
+    // v2: warm morning sun, top right — the light source for the whole cover.
+    ctx.save();
+    const glow = ctx.createRadialGradient(1080, 90, 10, 1080, 90, 190);
+    glow.addColorStop(0, 'rgba(255,214,120,0.85)');
+    glow.addColorStop(1, 'rgba(255,214,120,0)');
+    ctx.fillStyle = glow;
+    ctx.fillRect(880, -110, 400, 400);
+    ctx.fillStyle = '#fff3c4';
+    ctx.beginPath(); ctx.arc(1080, 90, 46, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+    // river, sunlit
+    ctx.fillStyle = '#7fb2c0';
     ctx.fillRect(0, 560, 1280, 160);
-    ctx.fillStyle = 'rgba(200,220,240,0.12)';
+    ctx.fillStyle = 'rgba(255,255,255,0.45)';
     for (let i = 0; i < 6; i += 1) ctx.fillRect(80 + i * 200, 600 + (i % 2) * 40, 120, 4);
-    // bridge tower — focal point
-    ctx.fillStyle = '#3a3f4a';
+    // bridge tower — focal point, warm timber brown in morning light
+    ctx.fillStyle = '#6e5138';
     ctx.fillRect(560, 120, 40, 440); ctx.fillRect(680, 120, 40, 440);
-    ctx.fillStyle = '#4a505e'; ctx.fillRect(540, 100, 200, 30);
-    ctx.fillStyle = '#ffcf6e';
+    ctx.fillStyle = '#7d5f43'; ctx.fillRect(540, 100, 200, 30);
+    ctx.fillStyle = '#ffd76e';
     ctx.font = 'bold 34px sans-serif'; ctx.textAlign = 'center';
     if (S.flags['digit1-known']) ctx.fillText('4', 640, 200);
     ctx.textAlign = 'left';
     // cables
-    ctx.strokeStyle = '#8a97ab'; ctx.lineWidth = 4;
+    ctx.strokeStyle = '#5a4632'; ctx.lineWidth = 4;
     ctx.beginPath(); ctx.moveTo(560, 130); ctx.lineTo(200, 480); ctx.moveTo(720, 130); ctx.lineTo(1080, 480); ctx.stroke();
     // bridge deck, half lowered
     ctx.fillStyle = P.wood;
@@ -34,21 +44,28 @@ export const scene = {
     // winch
     ctx.fillStyle = P.metal;
     ctx.beginPath(); ctx.arc(300, 480, 42, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = '#3a3f4a'; ctx.lineWidth = 6;
+    ctx.strokeStyle = '#4a3826'; ctx.lineWidth = 6;
     ctx.beginPath(); ctx.arc(300, 480, 42, 0, Math.PI * 2); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(300, 480); ctx.lineTo(330, 450); ctx.stroke();
     // gear box
-    ctx.fillStyle = S.solved['p03-gears'] ? '#5a6e8a' : '#6e4a3a';
+    ctx.fillStyle = S.solved['p03-gears'] ? '#5a7a9a' : '#8a4a2e';
     ctx.fillRect(180, 440, 90, 80);
-    ctx.fillStyle = '#c98f2e'; ctx.font = 'bold 16px sans-serif'; ctx.fillText('齿轮箱', 185, 470);
+    ctx.fillStyle = '#ffd76e'; ctx.font = 'bold 16px sans-serif'; ctx.fillText('齿轮箱', 185, 470);
     // bridge lock
-    ctx.fillStyle = '#2a2f3a'; ctx.fillRect(980, 430, 90, 100);
+    ctx.fillStyle = '#4a3826'; ctx.fillRect(980, 430, 90, 100);
     ctx.fillStyle = S.solved['p11-lockcode'] ? '#8fd694' : '#c94a3d';
     ctx.beginPath(); ctx.arc(1025, 470, 16, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = '#f2ead8'; ctx.font = 'bold 15px sans-serif'; ctx.fillText('桥锁', 995, 515);
-    // fog lantern
-    ctx.fillStyle = '#3a3f4a'; ctx.fillRect(1120, 380, 10, 120);
-    ctx.fillStyle = '#ff9a3d';
+    // fog lantern, lit warm in the morning sun
+    ctx.fillStyle = '#5a4632'; ctx.fillRect(1120, 380, 10, 120);
+    ctx.save();
+    const halo = ctx.createRadialGradient(1125, 372, 4, 1125, 372, 52);
+    halo.addColorStop(0, 'rgba(255,176,61,0.75)');
+    halo.addColorStop(1, 'rgba(255,176,61,0)');
+    ctx.fillStyle = halo;
+    ctx.fillRect(1073, 320, 104, 104);
+    ctx.restore();
+    ctx.fillStyle = '#ffc44d';
     ctx.beginPath(); ctx.arc(1125, 372, 16, 0, Math.PI * 2); ctx.fill();
     fogBands(ctx, P, 7);
     const mao = npcById('lao-mao');
@@ -100,7 +117,7 @@ export const scene = {
       { id: 'tower', label: '桥塔', x: 540, y: 100, w: 200, h: 200,
         look: S.flags['digit1-known'] ? '桥塔上刻着一个数字：4。灯塔的光束照亮了它——桥锁密码的第一位。' : '桥塔高耸入雾，上面好像刻着什么，可雾太浓看不清。灯塔的光或许能照亮它。' },
       { id: 'lantern', label: '雾灯', x: 1105, y: 350, w: 40, h: 50,
-        look: '一盏雾灯，橘黄色的光在雾里晕开。雾港的夜，全靠这点光撑着。' },
+        look: '一盏雾灯，橘黄色的光在晨雾里晕开。雾港的清晨，全靠这点光撑着。' },
       { id: 'lao-mao', label: '老茅', x: 870, y: 470, w: 70, h: 80,
         look: '老茅蹲在桥头，烟斗一明一灭。他守这座桥守了半辈子。',
         talk: 'lao-mao' },

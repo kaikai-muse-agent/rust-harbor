@@ -2,7 +2,9 @@
 // colours, so no two rooms are a re-tint of the same room.
 export const PALETTES = {
   workshop: { sky: ['#2b3648', '#171d29'], fog: 'rgba(190,200,215,0.10)', ground: '#3a2f26', accent: '#ffcf6e', wood: '#6b4a2f', metal: '#8a97ab' },
-  bridge: { sky: ['#3d4a63', '#1c2434'], fog: 'rgba(200,210,225,0.16)', ground: '#2e3138', accent: '#ff9a3d', wood: '#5d4630', metal: '#7d8aa0' },
+  // v2: bridge re-lit from foggy night to warm morning light — bright sky,
+  // pale warm fog, sunlit wood and metal, so the cover reads at 768x480.
+  bridge: { sky: ['#ffe7ae', '#ffbe78'], fog: 'rgba(255,226,170,0.10)', ground: '#6b4a2e', accent: '#ff9a3d', wood: '#a06a35', metal: '#b9c4d6' },
   lighthouse: { sky: ['#1e2c4a', '#0e1526'], fog: 'rgba(220,225,240,0.10)', ground: '#232a38', accent: '#ffe9a0', wood: '#4a3826', metal: '#b9c4d6' },
   market: { sky: ['#4a3040', '#1e1420'], fog: 'rgba(255,190,150,0.10)', ground: '#33261e', accent: '#ff6e6e', wood: '#7a4a2a', metal: '#c9a86e' },
   pier: { sky: ['#26343e', '#101820'], fog: 'rgba(200,215,225,0.22)', ground: '#2a2f2b', accent: '#7fd4c9', wood: '#4a3a28', metal: '#6e7d8a' },
